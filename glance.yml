@@ -1,16 +1,17 @@
+server:
+  host: 0.0.0.0
+  port: 8080
+  assets-path: /user/assets
+
 pages:
   - name: Home
-    server:
-      host: 0.0.0.0
-      port: 8080
-      assets-path: /user/assets
     columns:
       - size: small
         widgets:
           - type: custom-api
             title: Trending Repositories
             cache: 24h
-            url: "https://api.ossinsight.io/v1/trends/repos/?period=${PERIOD}&language=${LANGUAGE}"
+            url: "https://api.ossinsight.io/v1/trends/repos/?period=past_month&language=All"
             template: |
               <ul class="list list-gap-10 collapsible-container" data-collapse-after="3">
                 {{ range .JSON.Array "data.rows"}}
@@ -91,14 +92,18 @@ pages:
               - UCOk-gHyjcWZNj3Br4oxwh0A # Techno Tim
               - UCl2mFZoRqjw_ELax4Yisf6w # Louis Rossman
 
-          - type: reddit
-            subreddit:
-              - selfhosted
-              - acceleracers
-              - programming
+          - type: group
+            widgets:
+              - type: reddit
+                subreddit: selfhosted
+              - type: reddit
+                subreddit: acceleracers
+              - type: reddit
+                subreddit: programming
 
       - size: small
         widgets:
           - type: weather
             location: São Paulo, Brazil
           - type: hacker-news
+          - type: lobsters
